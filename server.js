@@ -1,14 +1,14 @@
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
-const Order = require("./models/Order");
+const order = require("./models/Order");
 const adminRoutes = require("./routes/admin");
 const verifyAdmin = require("./middleware/auth");
 const path = require("path");
 require("dotenv").config();
 console.log("MONGO_URI Loaded:", !!process.env.MONGO_URI);
 const app = express();console.log("URI START:", process.env.MONGO_URI?.slice(0, 20));
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 app.use("/api/admin", adminRoutes);
