@@ -21,10 +21,11 @@ mongoose.connect(process.env.MONGO_URI)
         console.log("MongoDB Connection Error:", error.message);
     });
 
-app.get("/", (req, res) => {
-    res.send("ShopNepal Server is Running!");
-});
+app.use(express.static(__dirname));
 
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+});
 app.post("/api/orders", async (req, res) => {
     try {
         const newOrder = new Order(req.body);
