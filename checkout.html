@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ShopNepal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>ShopNepal</h1>
+        <button onclick="window.location.href='cart.html'">
+            Back to Cart
+        </button>
+    </header>
+
+    <main class="checkout-page">
+        <h2>Checkout</h2>
+
+        <form id="checkout-form">
+            <label>पूरा नाम</label>
+            <input type="text" id="customer-name"
+                placeholder="आफ्नो नाम लेख्नुहोस्" required>
+
+            <label>मोबाइल नम्बर</label>
+            <input type="tel" id="customer-phone"
+                placeholder="98XXXXXXXX" required>
+
+            <label>डेलिभरी ठेगाना</label>
+            <textarea id="customer-address"
+                placeholder="आफ्नो पूरा ठेगाना लेख्नुहोस्"
+                required></textarea>
+
+            <h3>अर्डर विवरण</h3>
+            <div id="checkout-items"></div>
+
+            <h3 id="checkout-total">जम्मा: रु. 0</h3>
+
+            <button type="submit">Place Order</button>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

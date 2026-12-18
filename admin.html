@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopNepal Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>ShopNepal Admin</h1>
+    </header>
+
+    <main class="cart-page">
+        <h2>Admin Login</h2>
+
+        <form id="loginForm">
+            <input
+                type="text"
+                id="username"
+                placeholder="Admin Username"
+                required
+            >
+
+            <br><br>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Admin Password"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <p id="message"></p>
+    </main>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const message = document.getElementById("message");
+
+            try {
+                const response = await fetch("http://localhost:3000/api/admin/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.message);
+                }
+
+                localStorage.setItem("adminToken", result.token);
+
+                window.location.href = "dashboard.html";
+
+            } catch (error) {
+                message.textContent = error.message;
+            }
+        });
+    </script>
+
+</body>
+</html>

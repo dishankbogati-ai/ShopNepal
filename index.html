@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopNepal - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>ShopNepal</h1>
+        <input type="text" id="search" placeholder="Search products...">
+        <button onclick="searchProducts()">Search</button>
+<button onclick="showCart()">Cart 🛒</button>    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#products">Products</a>
+        <a href="#">Electronics</a>
+        <a href="#">Fashion</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <section class="hero">
+        <h2>Welcome to ShopNepal</h2>
+        <p>Everything You Need, All in One Place.</p>
+        <button onclick="document.getElementById('products').scrollIntoView()">
+            Shop Now
+        </button>
+    </section>
+
+    <main>
+        <h2>Shop By Category</h2>
+
+    <div class="categories">
+        <button onclick="filterCategory('All')">All Products</button>
+<button onclick="filterCategory('Electronics')">Electronics</button>
+<button onclick="filterCategory('Fashion')">Fashion</button>
+<button onclick="filterCategory('Shoes')">Shoes</button>
+<button onclick="filterCategory('Accessories')">Accessories</button>
+    </div>
+
+    <h2 id="products">Our Products</h2>
+
+    <div class="product-container" id="product-list"></div>
+
+    </main>
+
+    <footer>
+        <p>© 2026 ShopNepal. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

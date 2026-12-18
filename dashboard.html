@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopNepal Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>ShopNepal Admin Dashboard</h1>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <main class="cart-page">
+
+        <h2>Customer Orders</h2>
+
+        <h3 id="total-orders">Total Orders: 0</h3>
+
+        <div id="orders-container">
+            Loading Orders...
+        </div>
+
+    </main>
+
+    <script>
+        const token = localStorage.getItem("adminToken");
+
+        if (!token) {
+            window.location.href = "admin.html";
+        }
+
+        async function loadOrders() {
+            try {
+                const response = await fetch("http://localhost:3000/api/orders", {
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error("Unable to load orders");
+                }
+
+                const orders = await response.json();
+
+                document.getElementById("total-orders").textContent =
+                    "Total Orders: " + orders.length;
+
+                const container = document.getElementById("orders-container");
+
+                if (orders.length === 0) {
+                    container.innerHTML = "<p>No orders found.</p>";
+                    return;
+                }
+
+                container.innerHTML = "";
+
+                orders.forEach(order => {
+                    const div = document.createElement("div");
+
+                    div.style.background = "white";
+                    div.style.padding = "20px";
+                    div.style.margin = "15px 0";
+                    div.style.borderRadius = "10px";
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = "Customer: " + order.customerName;
+                    div.appendChild(heading);
+
+                    const details = document.createElement("p");
+                    details.textContent =
+                        "Phone: " + order.phone +
+                        " | Address: " + order.address +
+                        " | Total: Rs. " + order.total;
+
+                    div.appendChild(details);
+
+                    const products = document.createElement("pre");
+                    products.textContent = JSON.stringify(order.items, null, 2);
+                    div.appendChild(products);
+
+                    const date = document.createElement("p");
+                    date.textContent = "Date: " +
+                        new Date(order.createdAt).toLocaleString();
+
+                    div.appendChild(date);
+
+                    container.appendChild(div);
+                });
+
+            } catch (error) {
+                document.getElementById("orders-container").textContent =
+                    error.message;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("adminToken");
+            window.location.href = "admin.html";
+        }
+
+        loadOrders();
+    </script>
+
+</body>
+</html>
