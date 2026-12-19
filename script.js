@@ -130,9 +130,9 @@ async function checkout() {
     }, 0);
 
     try {
-        const response = await fetch("http://localhost:3000/api/orders", {
+const response = await fetch("https://shopnepal1.onrender.com/api/orders", {
             method: "POST",
-            headers: {
+            headers: {        
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
